@@ -1,6 +1,6 @@
 [package]
 name = "fdpm"
-version = "1.0.2"
+version = "1.0.3"
 edition = "2024"
 license = "MIT"
 description = "fully deterministic password manager (fdpm) deniable and metadata free password manager. which doesn't care for backups nor metadata"

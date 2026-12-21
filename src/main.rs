@@ -14,9 +14,9 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         if unsafe { libc::prctl(libc::PR_SET_DUMPABLE, 0) } != 0 {
             Err("couldn't set process as non dumpable (call to prctl failed)")?;
         }
-        if unsafe { libc::mlockall(libc::MCL_CURRENT | libc::MCL_FUTURE) } != 0 {
+        if unsafe { libc::mlockall(libc::MCL_FUTURE) } != 0 {
             eprintln!("couldn't opt out of using swap (call to mlockall failed)");
-            eprint!("want to proceed? [Y/n]");
+            eprint!("want to proceed? (secrets might leak to disk) [Y/n]");
             std::io::stderr().flush()?;
             let mut answer = String::new();
             io::stdin().read_line(&mut answer)?;
